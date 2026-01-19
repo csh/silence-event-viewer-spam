@@ -1,0 +1,26 @@
+[package]
+name = "silence-event-viewer-spam"
+description = "Injectable hook to prevent processes from flooding event viewer. Use with caution."
+authors = ["csh"]
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+strip = true
+opt-level = "z"
+lto = true
+codegen-units = 1
+
+[dependencies]
+retour = { version = "0.3", features = ["static-detour"] }
+windows = { version = "0.62", features = [
+    "Win32_Security",
+    "Win32_System_EventLog",
+    "Win32_Foundation",
+    "Win32_System_SystemServices",
+    "Win32_System_LibraryLoader",
+    "Win32_System_EventLog"
+] }
